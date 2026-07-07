@@ -1,12 +1,11 @@
-import LeftPanel from "../../components/auth/LeftPanel";
+import AuthLayout from "../../components/auth/AuthLayout";
 import LoginForm from "../../components/auth/LoginForm";
 
 function Login() {
   return (
-    <div className="min-h-screen flex">
-      <LeftPanel />
+    <AuthLayout>
       <LoginForm />
-    </div>
+    </AuthLayout>
   );
 }
 

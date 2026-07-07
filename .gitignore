@@ -1,0 +1,22 @@
+# Node modules
+frontend/node_modules/
+backend/venv/
+backend/__pycache__/
+
+# Environment files
+.env
+.env.*
+
+# Logs
+*.log
+
+# Build folders
+frontend/dist/
+backend/build/
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db

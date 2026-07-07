@@ -1,8 +1,31 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+
+import { loginSchema } from "../../validation/authSchema";
+
 import Button from "../common/Button";
+import Input from "../common/Input";
+import PasswordInput from "../common/PasswordInput";
 
 function LoginForm() {
   const [role, setRole] = useState("user");
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(loginSchema),
+  });
+
+  const onSubmit = async (data) => {
+    console.log("Login Data:", data);
+    console.log("Role:", role);
+
+    // Backend API integration will be added later
+  };
 
   return (
     <div className="w-1/2 bg-[#0B1120] flex items-center justify-center px-8">
@@ -16,85 +39,84 @@ function LoginForm() {
           Sign in to continue
         </p>
 
-        {/* User/Admin Toggle */}
-        <div className="flex bg-[#1B2338] rounded-xl p-1 mb-6">
+        <form onSubmit={handleSubmit(onSubmit)}>
 
-          <button
-            onClick={() => setRole("user")}
-            className={`flex-1 py-2 rounded-lg transition ${
-              role === "user"
-                ? "bg-violet-600 text-white"
-                : "text-gray-400"
-            }`}
-          >
-            User
-          </button>
+          {/* User/Admin Toggle */}
+          <div className="flex bg-[#1B2338] rounded-xl p-1 mb-6">
 
-          <button
-            onClick={() => setRole("admin")}
-            className={`flex-1 py-2 rounded-lg transition ${
-              role === "admin"
-                ? "bg-violet-600 text-white"
-                : "text-gray-400"
-            }`}
-          >
-            Admin
-          </button>
+            <button
+              type="button"
+              onClick={() => setRole("user")}
+              className={`flex-1 py-2 rounded-lg transition ${
+                role === "user"
+                  ? "bg-violet-600 text-white"
+                  : "text-gray-400 hover:text-white"
+              }`}
+            >
+              User
+            </button>
 
-        </div>
+            <button
+              type="button"
+              onClick={() => setRole("admin")}
+              className={`flex-1 py-2 rounded-lg transition ${
+                role === "admin"
+                  ? "bg-violet-600 text-white"
+                  : "text-gray-400 hover:text-white"
+              }`}
+            >
+              Admin
+            </button>
 
-        {/* Email */}
-        <div className="mb-5">
-          <label className="text-gray-300 block mb-2">
-            Email
-          </label>
+          </div>
 
-          <input
+          <Input
+            label="Email"
             type="email"
             placeholder="Enter your email"
-            className="w-full p-4 rounded-xl bg-[#1B2338] border border-gray-700 text-white outline-none"
+            error={errors.email?.message}
+            {...register("email")}
           />
-        </div>
 
-{/* Password */}
-<div className="mb-4">
-  <label className="text-gray-300 block mb-2">
-    Password
-  </label>
+          <PasswordInput
+            label="Password"
+            placeholder="Enter your password"
+            error={errors.password?.message}
+            {...register("password")}
+          />
 
-  <input
-    type="password"
-    placeholder="Enter your password"
-    className="w-full p-4 rounded-xl bg-[#1B2338] border border-gray-700 text-white outline-none"
-  />
-</div>
+          <div className="flex justify-between items-center mb-6">
 
-{/* Remember Me & Forgot Password */}
+            <label className="flex items-center gap-2 text-gray-400 text-sm">
+              <input type="checkbox" className="accent-violet-600" />
+              Remember Me
+            </label>
 
-<div className="flex justify-between items-center mb-6">
+            <button
+              type="button"
+              className="text-violet-400 hover:text-violet-300 text-sm"
+            >
+              Forgot Password?
+            </button>
 
-  <label className="flex items-center gap-2 text-gray-400 text-sm">
+          </div>
 
-    <input
-      type="checkbox"
-      className="accent-violet-600"
-    />
+          <Button type="submit">
+            {isSubmitting ? "Logging in..." : "Login"}
+          </Button>
 
-    Remember Me
+          <p className="text-center text-gray-400 mt-6">
+            Don't have an account?{" "}
+            <Link
+              to="/signup"
+              className="text-violet-400 hover:underline"
+            >
+              Sign Up
+            </Link>
+          </p>
 
-  </label>
+        </form>
 
-  <button
-    className="text-violet-400 hover:text-violet-300 text-sm"
-  >
-    Forgot Password?
-  </button>
-
-</div>
-
-<Button>
-  Login
-</Button>
       </div>
     </div>
   );
